@@ -8,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<FogadoContext>(options => options.UseSqlite("Data Source=Database/fogado.db"));
+builder.Services.AddControllers();
 
 var app = builder.Build();
 
@@ -18,5 +19,7 @@ if (app.Environment.IsDevelopment()) {
 }
 
 app.UseHttpsRedirection();
+
+app.MapControllers();
 
 app.Run();
